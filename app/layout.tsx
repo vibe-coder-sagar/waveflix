@@ -5,7 +5,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import AmbientBackground from "@/components/AmbientBackground";
 import KeyboardShortcuts from "@/components/KeyboardShortcuts";
-import SidebarSkyscraperAd from "@/components/SidebarSkyscraperAd";
 import TelegramButton from "@/components/TelegramButton";
 import AppDownloadModal from "@/components/AppDownloadModal";
 import FloatingAppButton from "@/components/FloatingAppButton";
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
     "waveflix.online",
     "watch movies online free",
     "free movie streaming sites",
-    
+
     // Movies Search Queries
     "watch full movies online free",
     "free hd movies stream",
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
     "stream bollywood movies online free",
     "watch marvel movies online free",
     "watch harry potter online free",
-    
+
     // TV Shows & Web Series Search Queries
     "watch tv shows online free",
     "watch series online free",
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
     "watch stranger things online free",
     "watch game of thrones online free",
     "watch house of the dragon free online",
-    
+
     // Anime Search Queries
     "watch anime online free",
     "free anime streaming sites",
@@ -57,7 +56,7 @@ export const metadata: Metadata = {
     "watch naruto online free",
     "watch jujutsu kaisen free online",
     "watch attack on titan online free",
-    
+
     // OTT & Platforms Queries
     "free OTT platform streaming",
     "watch Netflix shows free online",
@@ -245,7 +244,6 @@ export default function RootLayout({
 
         <AmbientBackground />
         <KeyboardShortcuts />
-        <SidebarSkyscraperAd />
         <Navbar />
         <main className="relative z-10 min-h-screen pb-24 md:pb-0 pt-[64px] md:pt-[76px]">
           {children}

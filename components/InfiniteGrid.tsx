@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { ContentItem } from "@/lib/tmdb";
 import ContentCard from "./ContentCard";
-import BannerAd from "./BannerAd";
-import InFeedAd from "./InFeedAd";
 import { Loader2 } from "lucide-react";
 
 // Cards per grid "chunk" — an InFeedAd is rendered as its own full-width
@@ -119,7 +117,6 @@ export default function InfiniteGrid({
             {/* Ad — its own full-width row between chunks, exactly like
                the home page. Rendered outside the grid so it always gets
                genuine full container width to center itself in. */}
-            {chunkIndex < chunks.length - 1 && <InFeedAd />}
           </div>
         );
       })}
@@ -141,7 +138,6 @@ export default function InfiniteGrid({
 
       {/* Bottom banner ad — sits below the grid, always the last thing on
          the page since newly loaded items get appended above it. */}
-      {items.length > 0 && <BannerAd />}
     </div>
   );
 }

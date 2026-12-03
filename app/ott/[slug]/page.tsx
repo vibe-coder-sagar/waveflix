@@ -6,7 +6,6 @@ import { getOTTPlatformBySlug, getOTTPlatforms, discoverByProvider, OTT_LOGO_URL
 import { SITE_URL } from "@/lib/site";
 import OTTSearch from "@/components/OTTSearch";
 import InfiniteGrid from "@/components/InfiniteGrid";
-import TopBannerAd from "@/components/TopBannerAd";
 
 export const revalidate = 3600;
 
@@ -120,17 +119,15 @@ export default async function OTTPlatformPage({
       <div className="flex gap-2 px-4 md:px-8 mb-4">
         <Link
           href={`/ott/${platform.slug}?type=movie&sort=${sort}`}
-          className={`px-4 py-1.5 rounded-full text-xs font-bold border ${
-            type === "movie" ? "bg-white text-black border-white" : "text-white/50 border-white/10"
-          }`}
+          className={`px-4 py-1.5 rounded-full text-xs font-bold border ${type === "movie" ? "bg-white text-black border-white" : "text-white/50 border-white/10"
+            }`}
         >
           Movies
         </Link>
         <Link
           href={`/ott/${platform.slug}?type=tv&sort=${sort}`}
-          className={`px-4 py-1.5 rounded-full text-xs font-bold border ${
-            type === "tv" ? "bg-white text-black border-white" : "text-white/50 border-white/10"
-          }`}
+          className={`px-4 py-1.5 rounded-full text-xs font-bold border ${type === "tv" ? "bg-white text-black border-white" : "text-white/50 border-white/10"
+            }`}
         >
           Series
         </Link>
@@ -143,9 +140,8 @@ export default async function OTTPlatformPage({
           return (
             <Link key={s.key} href={`/ott/${platform.slug}?type=${type}&sort=${s.key}`}>
               <span
-                className={`inline-block px-4 py-2 rounded-full text-xs md:text-sm font-semibold border transition-colors ${
-                  active ? "text-white border-transparent" : "text-white/50 border-white/10 hover:text-white hover:border-white/25"
-                }`}
+                className={`inline-block px-4 py-2 rounded-full text-xs md:text-sm font-semibold border transition-colors ${active ? "text-white border-transparent" : "text-white/50 border-white/10 hover:text-white hover:border-white/25"
+                  }`}
                 style={active ? { background: platform.color } : {}}
               >
                 {s.label}
@@ -155,7 +151,6 @@ export default async function OTTPlatformPage({
         })}
       </div>
 
-      <TopBannerAd />
 
       <InfiniteGrid
         mediaType={type}
