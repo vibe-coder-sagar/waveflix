@@ -52,27 +52,41 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [
-    trendingAll,
-    popularMovies,
-    popularTV,
-    topRatedMovies,
-    nowPlaying,
-    onAir,
-    animeTV,
-    animeMovies,
-    ottPlatforms,
-  ] = await Promise.all([
-    getTrending("all", "day"),
-    getPopular("movie"),
-    getPopular("tv"),
-    getTopRated("movie"),
-    getNowPlayingMovies(),
-    getOnTheAirTV(),
-    discoverAnime("tv"),
-    discoverAnime("movie"),
-    getOTTPlatforms(),
-  ]);
+  let trendingAll: Awaited<ReturnType<typeof getTrending>> = [];
+  let popularMovies: Awaited<ReturnType<typeof getPopular>> = [];
+  let popularTV: Awaited<ReturnType<typeof getPopular>> = [];
+  let topRatedMovies: Awaited<ReturnType<typeof getTopRated>> = [];
+  let nowPlaying: Awaited<ReturnType<typeof getNowPlayingMovies>> = [];
+  let onAir: Awaited<ReturnType<typeof getOnTheAirTV>> = [];
+  let animeTV: Awaited<ReturnType<typeof discoverAnime>> = { results: [], totalPages: 1 };
+  let animeMovies: Awaited<ReturnType<typeof discoverAnime>> = { results: [], totalPages: 1 };
+  let ottPlatforms: Awaited<ReturnType<typeof getOTTPlatforms>> = [];
+
+  try {
+    [
+      trendingAll,
+      popularMovies,
+      popularTV,
+      topRatedMovies,
+      nowPlaying,
+      onAir,
+      animeTV,
+      animeMovies,
+      ottPlatforms,
+    ] = await Promise.all([
+      getTrending("all", "day").catch(() => []),
+      getPopular("movie").catch(() => []),
+      getPopular("tv").catch(() => []),
+      getTopRated("movie").catch(() => []),
+      getNowPlayingMovies().catch(() => []),
+      getOnTheAirTV().catch(() => []),
+      discoverAnime("tv").catch(() => ({ results: [], totalPages: 1 })),
+      discoverAnime("movie").catch(() => ({ results: [], totalPages: 1 })),
+      getOTTPlatforms().catch(() => []),
+    ]);
+  } catch (err) {
+    console.error("HomePage data fetch failed:", err);
+  }
 
   const heroPool = dailyShuffle(trendingAll, "hero").slice(0, 8);
   const trendingRow = dailyShuffle(trendingAll, "trending").slice(0, 20);

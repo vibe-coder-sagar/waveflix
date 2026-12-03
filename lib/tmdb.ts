@@ -13,19 +13,40 @@ async function tmdbFetch<T = any>(
     if (value !== undefined) url.searchParams.set(key, String(value));
   });
 
-  const res = await fetch(url.toString(), {
-    headers: {
-      Authorization: `Bearer ${TOKEN}`,
-      "Content-Type": "application/json;charset=utf-8",
-    },
-    next: { revalidate: revalidateSeconds },
-  });
+  const maxAttempts = 3;
+  let lastError: unknown;
 
-  if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    throw new Error(`TMDB request failed (${res.status}) for ${path}: ${text}`);
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(url.toString(), {
+        headers: {
+          Authorization: `Bearer ${TOKEN}`,
+          "Content-Type": "application/json;charset=utf-8",
+        },
+        next: { revalidate: revalidateSeconds },
+      });
+
+      if (!res.ok) {
+        if ((res.status >= 500 || res.status === 429) && attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, attempt * 350));
+          continue;
+        }
+        const text = await res.text().catch(() => "");
+        throw new Error(`TMDB request failed (${res.status}) for ${path}: ${text}`);
+      }
+      return res.json();
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, attempt * 350));
+        continue;
+      }
+    }
   }
-  return res.json();
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error(`TMDB request failed for ${path}`);
 }
 
 // ---------- Image helpers ----------
