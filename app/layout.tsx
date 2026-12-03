@@ -167,6 +167,24 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
+        {/* Monetag Onclick Popunder */}
+        <Script id="monetag-popunder" strategy="afterInteractive">
+          {`(function(s){s.dataset.zone='12339261',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+        </Script>
+
+        {/* Monetag Vignette Banner */}
+        <Script id="monetag-vignette" strategy="afterInteractive">
+          {`(function(s){s.dataset.zone='12339299',s.src='https://dd133.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+        </Script>
+
+        {/* Monetag Push Notification */}
+        <Script
+          id="monetag-push"
+          src="https://5gvci.com/act/files/tag.min.js?z=12321229"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
+
         {/* Google tag (gtag.js) — Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-TQLZB238N7"
