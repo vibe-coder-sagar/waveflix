@@ -156,17 +156,6 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
-        {/* Adsterra Popunder — next/script se load karo */}
-        <Script
-          src="https://interventioncopiedloitering.com/ea/0b/66/ea0b6624392f4516e561df54bbceefaf.js"
-          strategy="afterInteractive"
-        />
-        {/* Adsterra SocialBar */}
-        <Script
-          src="https://interventioncopiedloitering.com/7f/ba/8a/7fba8a16f1052bde2768194308ebf54f.js"
-          strategy="afterInteractive"
-        />
-
         {/* Monetag Onclick Popunder */}
         <Script id="monetag-popunder" strategy="afterInteractive">
           {`(function(s){s.dataset.zone='12339261',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
